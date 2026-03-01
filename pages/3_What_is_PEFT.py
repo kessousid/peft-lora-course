@@ -149,6 +149,7 @@ steps = [
 
 for i, (title, desc) in enumerate(steps):
     arrow = "↓" if i < len(steps) - 1 else ""
+    arrow_div = "<div style='margin-left:45px;color:#667eea;font-size:1.2rem;'>↓</div>" if arrow else ""
     st.markdown(f"""
     <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:0.5rem;">
       <div style="background:#667eea;color:white;padding:0.3rem 0.8rem;border-radius:20px;
@@ -157,7 +158,7 @@ for i, (title, desc) in enumerate(steps):
       </div>
       <div style="padding:0.3rem 0;">{desc}</div>
     </div>
-    {"<div style='margin-left:45px;color:#667eea;font-size:1.2rem;'>↓</div>' if arrow else ''}
+    {arrow_div}
     """, unsafe_allow_html=True)
 
 st.markdown("---")
